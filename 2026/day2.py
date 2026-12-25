@@ -27,7 +27,6 @@ __license__ = "GNU General Public License Version 3"
 
 
 from collections import Counter
-from dataclasses import dataclass
 from enum import IntEnum, auto
 from functools import partial
 from pathlib import Path
@@ -67,72 +66,68 @@ class Waypoint(IntEnum):
 #         yield from map(Waypoint, range(6))
 
 
-@dataclass
-class Robot:
-    """Waypoint-following Robot."""
+def distance_to_waypoint(
+    current_waypoint: Waypoint,
+    target_waypoint: Waypoint,
+) -> int:
+    """Return the distance to the target waypoint."""
+    distance = target_waypoint - current_waypoint
+    if distance <= 0:
+        distance += len(Waypoint)
 
-    @classmethod
-    def distance_to_waypoint(
-        cls,
-        current_waypoint: Waypoint,
-        target_waypoint: Waypoint,
-    ) -> int:
-        """Return the distance to the target waypoint."""
-        distance = target_waypoint - current_waypoint
-        if distance <= 0:
-            distance += len(Waypoint)
+    return distance
 
-        return distance
 
-    def follow_program(self, program: str) -> int:
-        """Return the distance traveled by following the given program."""
-        distance = 0
-        current_waypoint = Waypoint.RED
-        for waypoint_code in program:
-            target_waypoint = Waypoint.from_code(waypoint_code)
-            distance += self.distance_to_waypoint(
-                current_waypoint,
-                target_waypoint,
-            )
-            current_waypoint = target_waypoint
-        return distance
+def follow_program(program: str) -> int:
+    """Return the distance traveled by following the given program."""
+    distance = 0
+    current_waypoint = Waypoint.RED
+    for waypoint_code in program:
+        target_waypoint = Waypoint.from_code(waypoint_code)
+        distance += distance_to_waypoint(
+            current_waypoint,
+            target_waypoint,
+        )
+        current_waypoint = target_waypoint
+    return distance
 
-    def longest_distance_rearranged(self, program: str) -> int:
-        """Return the longest distance possible by rearranging the given program."""
-        possible_waypoints = Counter(map(Waypoint.from_code, program))
 
-        distance = 0
-        current_waypoint = Waypoint.RED
+def longest_distance_rearranged(program: str) -> int:
+    """Return the longest distance possible by rearranging the given program."""
+    possible_waypoints = Counter(map(Waypoint.from_code, program))
 
-        while possible_waypoints:
-            if possible_waypoints[current_waypoint]:
-                distance += (
-                    self.distance_to_waypoint(
-                        current_waypoint,
-                        current_waypoint,
-                    )
-                    * possible_waypoints[current_waypoint]
+    distance = 0
+    current_waypoint = Waypoint.RED
+
+    while possible_waypoints:
+        if possible_waypoints[current_waypoint]:
+            distance += (
+                distance_to_waypoint(
+                    current_waypoint,
+                    current_waypoint,
                 )
-                # print(current_waypoint.as_code() * possible_waypoints[current_waypoint], end='')
-                del possible_waypoints[current_waypoint]
-                continue
-            # if possible_waypoints[current_waypoint] == 0:
-            #     del possible_waypoints[current_waypoint]
-            # if not possible_waypoints:
-            #     break
-            next_waypoint = max(
-                possible_waypoints,
-                key=partial(self.distance_to_waypoint, current_waypoint),
+                * possible_waypoints[current_waypoint]
             )
-            distance += self.distance_to_waypoint(
-                current_waypoint,
-                next_waypoint,
-            )
-            current_waypoint = next_waypoint
-            # print(current_waypoint.as_code(), end='')
-            possible_waypoints[current_waypoint] -= 1
-        # print()
-        return distance
+            # print(current_waypoint.as_code() * possible_waypoints[current_waypoint], end='')
+            del possible_waypoints[current_waypoint]
+            continue
+        # if possible_waypoints[current_waypoint] == 0:
+        #     del possible_waypoints[current_waypoint]
+        # if not possible_waypoints:
+        #     break
+        next_waypoint = max(
+            possible_waypoints,
+            key=partial(distance_to_waypoint, current_waypoint),
+        )
+        distance += distance_to_waypoint(
+            current_waypoint,
+            next_waypoint,
+        )
+        current_waypoint = next_waypoint
+        # print(current_waypoint.as_code(), end='')
+        possible_waypoints[current_waypoint] -= 1
+    # print()
+    return distance
 
 
 def run() -> None:
@@ -153,11 +148,10 @@ def run() -> None:
     program = data.strip()
 
     # Part 1
-    robot = Robot()
-    print(f"{robot.follow_program(program) = }")
+    print(f"{follow_program(program) = }")
 
     # Part 2
-    print(f"{robot.longest_distance_rearranged(program) = }")
+    print(f"{longest_distance_rearranged(program) = }")
 
 
 if __name__ == "__main__":
