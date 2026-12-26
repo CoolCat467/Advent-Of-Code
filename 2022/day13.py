@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # Advent of Code 2022 Day 13
 
 "Advent of Code 2022 Day 13."  # noqa: D300

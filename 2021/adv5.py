@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # Advent of code 2021 day 5 - https://adventofcode.com/2021/day/5
 
 """Goals:

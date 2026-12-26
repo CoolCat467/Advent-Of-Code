@@ -1,5 +1,4 @@
-#!/usr/bin/env python3
-# Advent of code 2021 day 20 - https://adventofcode.com/2021/day/20
+# Advent of code 2021 day 21 - https://adventofcode.com/2021/day/21
 
 """Goals:
 1)
@@ -8,7 +7,7 @@
 
 # Programmed by CoolCat467
 
-__title__ = "Advent of Code 2021 - Day 20"
+__title__ = "Advent of Code 2021 - Day 21"
 __author__ = "CoolCat467"
 __version__ = "0.0.0"
 __ver_major__ = 0

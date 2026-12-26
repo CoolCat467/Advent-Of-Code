@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # Vector Module
 
 "Vector module."  # noqa: D300
